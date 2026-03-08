@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="card" id="card">
+
+       <h2>🥹Surprise 🥹!!!</h2>
+       <input type="text" id="name" placeholder="Ton prénom s'il te plaît🥺">
+       <p id="nameError" class="error"></p>
+
+       <div class="gender-container">
+       <select id="gender">
+           <option value="">Choisir</option>
+           <option value="fille">Fille</option>
+           <option value="garcon">Garçon</option>
+       </select>
+       <p id="genderError" class="error"></p>
+        </div>
+
+       <button onclick="start()">
+            C'est parti😁!
+       </button>
+
+    </div>
+
+    <div id="question">
+
+        <h1 id="message">, veux tu être ma valentine🥹👉🏾👈🏾?</h1>
+        <button id="yes" onclick="love()"><b>😍Oui</b></button>
+        <button id="no"><b>🥺Nom</b></button>
+        
+    </div>
+
+    <div id="success">
+       <video id="video" autoplay loop muted>
+          <source src="amour2.mp4" type="video/mp4">
+       </video>
+       <h1 id="wow">Wowww super!!!❤️</h1>
+    </div>
+
+    <audio id="music" loop >
+        <source src="usrsula2.aac" type="audio/mpeg">
+    </audio>
+
+    <script>
+
+
+       function start() {
+    let nameInput = document.getElementById("name");
+    let genderSelect = document.getElementById("gender");
+    let name = nameInput.value.trim();
+    let gender = genderSelect.value;
+
+    let nameError = document.getElementById("nameError");
+    let genderError = document.getElementById("genderError");
+    let message = document.getElementById("message");
+    let video = document.getElementById("video");
+    let genderContainer = document.querySelector(".gender-container");
+
+    // Réinitialiser les erreurs
+    nameError.innerText = "";
+    genderError.innerText = "";
+
+    // Vérification du nom
+    if (name === "") {
+        nameError.innerText = "⚠️ Veuillez saisir votre nom svp!";
+        nameInput.classList.add("input-error");
+        return;
+    }
+
+    // Vérification du genre
+    if (gender === "") {
+        genderError.innerText = "⚠️ Veuillez choisir votre genre svp!";
+        return;
+    }
+
+    // Changer le style du container selon le genre
+    genderContainer.classList.remove("fille","garcon");
+    nameInput.classList.remove("valid-fille","valid-garcon","input-error");
+
+    if(gender === "fille"){
+        genderContainer.classList.add("fille");
+        nameInput.classList.add("valid-fille");
+        message.innerText = name + ", veux tu être ma Valentine ? 🥹👉🏾❤️👈🏾";
+        document.body.style.background = "linear-gradient(135deg,#ff4d6d,#ff8fa3)";
+        video.src = "amour2.mp4";
+    } else if(gender === "garcon"){
+        genderContainer.classList.add("garcon");
+        nameInput.classList.add("valid-garcon");
+        message.innerText = name + ", veux tu être mon Valentin ? 🥹👉🏾❤️👈🏾";
+        document.body.style.background = "linear-gradient(135deg,#2196f3,#f44336)";
+        video.src = "amour1.mp4";
+    }
+
+    // Afficher la question et masquer la carte
+    document.getElementById("card").style.display = "none";
+    document.getElementById("question").style.display = "block";
+
+    // Recharger et lancer la vidéo
+    video.load();
+    video.play();
+
+    // Lancer la musique
+    let music = document.getElementById("music");
+    music.play();
+
+    // Animation fade
+    document.getElementById("question").classList.add("fade");
+}
+
+        function love(){
+           document.body.style.background="#c2185b";
+           document.getElementById("question").style.display="none";
+           document.getElementById("success").style.display="block";
+
+           startHearts();
+           explodeHearts();
+        }
+
+        let no=document.getElementById("no");
+
+        document.addEventListener("mousemove",function(e){
+
+            let rect=no.getBoundingClientRect();
+
+            let distance=Math.hypot(
+                e.clientX-(rect.left+rect.width/2),
+                e.clientY-(rect.top+rect.height/2)
+            );
+
+            if(distance<100){ 
+ 
+            let maxX = window.innerWidth - rect.width;
+            let maxY = window.innerHeight - rect.height;
+            
+            let x=Math.random()*window.innerWidth;
+            let y=Math.random()*window.innerHeight;
+
+            no.style.left=x+"px";
+            no.style.top=y+"px";
+
+            }
+        });
+            function startHearts(){
+    setInterval(()=>{
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+
+        // Position aléatoire au-dessus de l'écran
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = "-30px";
+
+        // Taille aléatoire
+        heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+
+        // Durée de l'animation
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+        document.body.appendChild(heart);
+
+        // Supprimer le cœur après 5 secondes
+        setTimeout(()=>{
+            heart.remove();
+        },5000);
+    }, 200); // toutes les 200ms
+}
+       function explodeHearts(){
+    for(let i=0;i<20;i++){
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+        heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+
+        // Déplacement aléatoire
+        let x = (Math.random() - 0.5) * 400; 
+        let y = (Math.random() - 0.5) * 400;
+
+        heart.style.transform = `translate(${x}px, ${y}px)`;
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },2000);
+    }
+}
+    </script>
+</body>
+</html>

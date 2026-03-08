@@ -1,0 +1,215 @@
+body{
+    margin: 0;
+    background: linear-gradient(135deg,#971f59,#a3768c);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    transition: 1s;
+}
+
+.card{
+    background: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 350px;
+}
+
+input{
+    padding: 12px;
+    width: 90%;
+    max-width: 250px;
+    border-radius: 10px;
+    border: 2px solid #ff4d6d;
+    outline: none;
+    text-align: center;
+    transition: 0.3s;
+}
+
+
+button{
+    padding: 12px 25px;
+    margin-top: 15px;
+    cursor: pointer;
+    border: none;
+    border-radius: 25px;
+    background: #ff4d6d;
+    color: white;
+    font-size: clamp(24px, 3vw, 18px);
+    transition: 0.3s;
+}
+
+button:hover{
+    transform: scale(1.1);
+}
+
+#question{
+    display: none;
+    text-align: center;
+    color: white;
+}
+
+#question h1{
+    font-size: clamp(24px, 5vw, 40px);
+    color: white;
+}
+
+
+#yes{
+    font-size: 20px;
+    padding: 20px 40px;
+    border-radius: 50px;
+    background: #ff4d6d;
+}
+
+
+#no{
+    position: absolute;
+    background: white;
+    color: black;
+}
+
+
+#success{
+    display: none;
+    text-align: center;
+    color: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+}
+
+
+#video{
+    width: 220px;
+    border-radius: 15px;
+    animation: floatY 2s ease-in-out infinite;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    max-width: 250px;
+}
+
+
+#wow{
+    margin-top: 50px;
+    font-size: 32px;
+    text-align: center;
+    font-weight: bold;
+    background: linear-gradient(90deg,  yellow,orange,red, violet);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rainbow 5s linear infinite;
+}
+
+/* Conteneur du select */
+.gender-container{
+    margin-top: 15px;
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 15px;
+    background: #ffe6f0;  /* fond léger rose pour fille par défaut */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: 0.3s;
+}
+
+/* Le select */
+.gender-container select{
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid #ff4d6d;
+    outline: none;
+    width: 90%;
+    max-width: 200px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Changer le fond selon le choix */
+.gender-container.fille{
+    background: #ffe6f0; /* rose */
+}
+
+.gender-container.garcon{
+    background: #cce0ff; /* bleu clair */
+}
+
+/* Message d'erreur */
+.error{
+    color: red;
+    font-size: 14px;
+    margin-top: 5px;
+    text-align: center;
+}
+
+.heart{
+    position: absolute;
+    pointer-events: none;
+    font-size: 24px;
+    animation: fall linear forwards;
+}
+@keyframes fall {
+    to{
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+@keyframes rainbow{
+    0%{background-position: 0% 50%;}
+    50%{ background-position: 100% 50%;}
+    100%{ background-position: 0% 50%;}
+}
+
+@keyframes floatY{
+    0%{
+        transform: translateY(0px);
+    }
+    50%{
+        transform: translateY(-50px);
+    }
+    100%{
+        transform: translateY(0px);
+    }  
+}
+
+@media (max-width:600px){
+    
+    #question h1{
+        font-size: 26px;
+        padding: 10px;
+    }
+
+    #yes{
+        padding: 15px 30px;
+        font-size: 18px;
+    }
+
+    #video{
+        width: 90%;
+    }
+
+    .card{
+        width: 95%;
+        padding: 20px;
+    }
+}
+
+.fade{
+    animation: fade 1s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform: translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform: translateY(0);
+    }
+}
